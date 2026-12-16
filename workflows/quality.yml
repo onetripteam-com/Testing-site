@@ -1,0 +1,78 @@
+name: MAHA quality checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: maha-quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  integrity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate all JavaScript syntax
+        run: find js -type f -name '*.js' -print0 | xargs -0 -n1 node --check
+      - name: Validate content JSON
+        run: node scripts/check-content.mjs
+      - name: Run content and feature tests
+        run: npm test
+
+  browser:
+    needs: integrity
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium and WebKit
+        run: |
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps chromium webkit
+      - name: Check main MAHA experience and Content Studio
+        run: node qa/four-phase-smoke.mjs
+      - name: Check the private localhost preview in both engines
+        run: node qa/private-preview-smoke.mjs
+      - name: Verify new travel map, destination cards, dream diary and letter UI
+        run: node qa/maha-redesign-smoke.mjs
+      - name: Check Little Jar, Memory Wall, escapes and new arcade games
+        run: node qa/little-joys-smoke.mjs
+      - name: Check everyday kitchen in mobile and desktop browsers
+        run: node qa/kitchen-corner-smoke.mjs
+      - name: Verify photographed vase alignment, hug replay and Home navigation on phones
+        run: node qa/mobile-vase-hug-smoke.mjs
+      - name: Check delivery stories, Explore clues and complete flower heads
+        run: node qa/hug-explore-flower-smoke.mjs
+      - name: Check English flowers, orchid and personal bouquet in mobile browsers
+        run: node qa/flowers-and-hug-guides-smoke.mjs
+      - name: Check the handwritten-style letterbox in Chromium and WebKit
+        run: node qa/letterbox-voice-smoke.mjs
+      - name: Test real Back-to-Room hit targets across desktop and mobile engines
+        run: node qa/portal-header-smoke.mjs
+      - name: Verify cinema controls, short-screen letters and Arcade navigation
+        run: node qa/ui-overlap-controls-smoke.mjs
+      - name: Audit every scene at mobile, tablet and laptop sizes (report-only)
+        run: node qa/ui-overlap-audit.mjs
+      - name: Keep responsive screenshots for review
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: maha-responsive-audit
+          path: qa/ui-audit-screens/*.png
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Full responsive visual sweep (manual workflow only)
+        if: github.event_name == 'workflow_dispatch'
+        run: node qa/responsive.mjs
