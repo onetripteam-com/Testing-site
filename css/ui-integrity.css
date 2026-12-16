@@ -1,0 +1,182 @@
+/*
+ MAHA — responsive UI integrity, December 2026
+ Fixes measured from real Chrome/WebKit desktop, tablet and phone screenshots.
+ Purposefully scoped: no generic overflow:hidden band-aids on the document.
+*/
+/* The room's atmosphere controls sat ABOVE the portal's Back-to-Room button.
+   When a portal is open, that button is the navigation control. Keep MAHA's
+   signature logo visible, but remove duplicate header buttons and blur. */
+.app-frame[data-scene="room"][data-portal-open="true"] .app-header{
+ background:transparent!important;
+ background-image:none!important;
+ -webkit-backdrop-filter:none!important;
+ backdrop-filter:none!important;
+ border-color:transparent!important;
+ box-shadow:none!important;
+ pointer-events:none!important;
+}
+.app-frame[data-scene="room"][data-portal-open="true"] .app-header :is(
+ .room-top-controls,#sound-toggle,.sound-toggle
+){
+ visibility:hidden!important;
+ opacity:0!important;
+ pointer-events:none!important;
+}
+.app-frame[data-scene="room"][data-portal-open="true"] .app-header .identity{
+ pointer-events:none!important;
+}
+/* Keep the portal's single Back button visibly legible and easy to tap,
+   including 360px phones, instead of showing a ghost under the dark header. */
+.app-frame[data-scene="room"][data-portal-open="true"] #portal-screen .portal-back{
+ opacity:1!important;
+ visibility:visible!important;
+ pointer-events:auto!important;
+ left:auto!important;
+ right:clamp(12px,2.4vw,34px)!important;
+ width:48px!important;
+ min-width:48px!important;
+ height:48px!important;
+ min-height:48px!important;
+ padding:0!important;
+ border-radius:50%!important;
+ -webkit-backdrop-filter:none!important;
+ backdrop-filter:none!important;
+ box-shadow:0 3px 12px #14241c29!important;
+}
+.app-frame[data-scene="room"][data-portal-open="true"] #portal-screen .portal-back .portal-back-arrow{
+ display:grid!important;
+ place-items:center!important;
+ width:100%!important;
+ height:100%!important;
+ margin:0!important;
+}
+/* Eight India stops are represented by the same regional control. At the
+   old 62px size it physically covered Nepal (and at small widths Kuwait).
+   A smaller 46px, south-anchored marker gives independent nearby pins space. */
+#portal-screen[data-place="travel"] .travel-desk-v4 .atlas-region-cluster{
+ top:57.5%!important;left:71.2%!important;
+ width:46px!important;height:46px!important;
+ min-width:46px!important;min-height:46px!important;
+ padding:3px!important;
+ box-sizing:border-box!important;
+}
+#portal-screen[data-place="travel"] .travel-desk-v4 .atlas-region-cluster strong{
+ font-size:18px!important;line-height:1!important;
+}
+#portal-screen[data-place="travel"] .travel-desk-v4 .atlas-region-cluster span{
+ font-size:7px!important;line-height:1!important;
+}
+@media(max-width:759px){
+ #portal-screen[data-place="travel"] .travel-desk-v4 .atlas-region-cluster{
+  width:44px!important;height:44px!important;
+  min-width:44px!important;min-height:44px!important;
+ }
+}
+/* Keep cinema controls as separate hit targets, instead of letting the two
+   rightmost controls borrow space from adjacent grid cells. */
+#portal-screen[data-place="movies"] .cinema-player-controls{
+ min-width:0;
+}
+#portal-screen[data-place="movies"] .cinema-player-controls .cinema-button-row{
+ display:flex!important;align-items:center!important;
+ justify-content:flex-end!important;
+ flex-wrap:nowrap!important;
+ gap:8px!important;
+ min-width:112px!important;
+ width:max-content!important;
+ max-width:100%!important;
+ justify-self:end!important;
+}
+#portal-screen[data-place="movies"] .cinema-player-controls .cinema-button-row button{
+ display:inline-flex!important;align-items:center;justify-content:center;
+ box-sizing:border-box!important;
+ position:relative!important;
+ flex:0 0 50px!important;
+ min-width:50px!important;width:50px!important;
+ min-height:44px!important;height:44px!important;
+ margin:0!important;
+ transform:none!important;
+}
+@media(max-width:759px){
+ #portal-screen[data-place="movies"] .cinema-player-controls .cinema-button-row{
+  gap:7px!important;min-width:102px!important;
+ }
+ #portal-screen[data-place="movies"] .cinema-player-controls .cinema-button-row button{
+  width:47px!important;min-width:47px!important;flex-basis:47px!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .app-frame[data-scene="room"][data-portal-open="true"] #portal-screen .portal-back{
+  transition:none!important;
+ }
+}
+
+
+/* Cinema ticket is a souvenir in the side-notes column, NOT a giant
+   absolute-positioned sticker over the playback controls. This corrects
+   a legacy .cinema-ticket rule inherited from the original cinema mockup. */
+#portal-screen[data-place="movies"] .cinema-viewer .cinema-side-notes .cinema-ticket{
+ box-sizing:border-box!important;
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:stretch!important;
+ gap:8px!important;
+ position:relative!important;
+ inset:auto!important;
+ top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;
+ flex:none!important;
+ width:100%!important;max-width:100%!important;height:auto!important;
+ padding:14px 13px!important;margin:19px 0 8px!important;
+ transform:none!important;rotate:none!important;
+ border:1px dashed #c5a379!important;
+ border-radius:9px!important;
+ background:linear-gradient(138deg,#f0dfbe,#e6cba1)!important;
+ box-shadow:0 5px 14px #0e13102c!important;
+ color:#625041!important;
+ text-align:center!important;
+}
+#portal-screen[data-place="movies"] .cinema-viewer .cinema-side-notes .cinema-ticket>span{
+ display:block!important;margin:0 0 1px!important;
+ white-space:normal!important;font:700 9px/1.5 system-ui,sans-serif;
+ letter-spacing:.1em;
+}
+#portal-screen[data-place="movies"] .cinema-viewer .cinema-side-notes .cinema-ticket>[data-ticket]{
+ box-sizing:border-box!important;
+ display:block!important;width:100%!important;
+ min-width:0!important;min-height:44px!important;
+ padding:10px 12px!important;margin:0!important;
+ border-radius:6px!important;
+ font:700 12px/1.3 system-ui,sans-serif!important;
+ cursor:pointer;
+}
+#portal-screen[data-place="movies"] .cinema-viewer .cinema-side-notes .cinema-ticket>small{
+ display:block!important;
+ color:#625343!important;
+ font:11px/1.4 system-ui,sans-serif!important;
+ white-space:normal!important;
+}
+@media(max-width:759px){
+ #portal-screen[data-place="movies"] .cinema-viewer .cinema-side-notes .cinema-ticket{
+  margin:14px 0 5px!important;
+  padding:12px 11px!important;
+ }
+}
+/* Page-turning footer is intentionally fixed while the letter paper
+   scrolls independently. Give the last line comfortable scrolling space. */
+#portal-screen[data-place="letters"] .postroom-reader .reader-paper{
+ scroll-padding-bottom:80px!important;
+}
+#portal-screen[data-place="letters"] .postroom-reader .reader-little-line{
+ scroll-margin-bottom:36px!important;
+}
+
+
+/* WebKit can still hit a child that explicitly restored visibility while its
+   parent is hidden. Remove scene buttons from layout during portal visits. */
+.app-frame[data-scene="room"][data-portal-open="true"] .app-header .room-top-controls,
+.app-frame[data-scene="room"][data-portal-open="true"] .app-header .room-top-controls button,
+.app-frame[data-scene="room"][data-portal-open="true"] #theme-trigger,
+.app-frame[data-scene="room"][data-portal-open="true"] #room-light-trigger{
+ display:none!important;visibility:hidden!important;
+ pointer-events:none!important;
+}

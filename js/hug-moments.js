@@ -1,0 +1,429 @@
+/** Little letters for Maha, written in the first person.
+ * The whale and butterflies carry the envelope; the tenderness is in the note.
+ * Each return has its own story and respectful choices. Nothing asks for a reply.
+ */
+const moments = [
+  {
+    "title": "Look who found the hug button.",
+    "opening": "Habibiii, there you are.",
+    "note": "I was going to write something clever, but honestly, I just hope you’ve had at least one proper laugh today. The kind that sneaks up on you and makes you forget what you were worrying about.",
+    "postscript": "P.S. If not, please imagine the whale attempting to fit through a letterbox.",
+    "question": "Can I send you one small hug before you go exploring?",
+    "yes": "Hmm. One, boy ♡",
+    "refusals": [
+      "Nice try, boy 🙄",
+      "In your dreams, mister 😂",
+      "What even is this?"
+    ],
+    "accepted": "Come here, just for a second. That's all. I hope the next bit of your day feels a little lighter.",
+    "declined": [
+      "All right, Habibiii. The hug can wait; your smile is not a homework assignment.",
+      "Fair. I’ll let the whale finish his dramatic entrance without a hug.",
+      "I did warn the whale you'd have excellent comebacks. Enjoy the flowers."
+    ]
+  },
+  {
+    "title": "A small note for a full day.",
+    "opening": "Hey, you. Just a little note.",
+    "note": "If the day has been racing ahead of you, I hope you’ve found a moment to sit down and have something nice to eat. Yes, I'm being that person who checks. Some habits are just another way of caring.",
+    "postscript": "The flower vase said I should mind my business. Absolutely rude.",
+    "question": "Would a quick, quiet hug help, or shall I send the imaginary snacks instead?",
+    "yes": "Okay, a quick one ♡",
+    "refusals": [
+      "Snacks. Obviously.",
+      "Boy, behave yourself 😂",
+      "Not today, mister."
+    ],
+    "accepted": "Here. One warm little hug, with absolutely no need to explain the day. I hope you get a proper rest later.",
+    "declined": [
+      "Snacks it is. Please picture the best biscuit in the world.",
+      "Behaving now. Mostly. The flowers are keeping watch.",
+      "Not today is perfectly fine. Have a soft minute in your little room."
+    ]
+  },
+  {
+    "title": "Doctor Maha, a tiny prescription.",
+    "opening": "Dear Dr. Maha, I have a completely unserious concern.",
+    "note": "I suspect the patient has been doing far too much and not enough sitting somewhere cosy with a good drink. I'm not qualified to diagnose anything, so please accept this as a badly drawn excuse to remind you to take it easy.",
+    "postscript": "P.S. The patient is probably me. I keep making websites instead of sleeping.",
+    "question": "Prescription for today: one imaginary hug, only with your approval?",
+    "yes": "Approved. Tiny dose ♡",
+    "refusals": [
+      "Denied, boy.",
+      "This is nonsense 😂",
+      "Go drink some water."
+    ],
+    "accepted": "Doctor's orders received. A gentle hug, and then I’ll stop bothering the patient. Take good care of yourself, okay?",
+    "declined": [
+      "Prescription declined. The patient has been sent home with a flower.",
+      "You are absolutely right. This is the world's silliest medical note.",
+      "Water acquired. Your diagnosis is excellent. The hug remains optional."
+    ]
+  },
+  {
+    "title": "When the day forgets to slow down.",
+    "opening": "Habibiii, can I borrow thirty seconds of your day?",
+    "note": "Not to ask you for anything. I just wanted to leave you a thought: you don't have to make every hour impressive. A slow cup of chai, a song on repeat, or absolutely nothing can be a lovely way to spend some time.",
+    "postscript": "I hope something ordinary made you unexpectedly happy today.",
+    "question": "Shall I add a little hug to that thought?",
+    "yes": "Just a little one.",
+    "refusals": [
+      "Thirty seconds are up 😂",
+      "No, boy.",
+      "The chai is enough."
+    ],
+    "accepted": "A little hug, then. Go at your own pace, Habibiii. There's no race happening in this room.",
+    "declined": [
+      "Time's up. I respect your excellent timekeeping.",
+      "Okay, okay. A smile from the doorway instead.",
+      "The chai wins, as it often should. Enjoy."
+    ]
+  },
+  {
+    "title": "For the girl who deserves the sunshine.",
+    "opening": "Hey, Habibiii. I saw the light through an imaginary window and thought of you.",
+    "note": "I like the way a room changes when the sun comes in. Nothing important has happened, but somehow everything looks a little kinder. I hope a few moments like that find you, even on a busy day.",
+    "postscript": "The whale is trying to catch sunbeams. He's not very good at it.",
+    "question": "May I sneak a tiny hug into this sunny afternoon?",
+    "yes": "Fine. A sunny one ♡",
+    "refusals": [
+      "No sunbeam nonsense.",
+      "Dream on, boy 😂",
+      "I prefer the flowers."
+    ],
+    "accepted": "Sending you the gentlest kind of hug. I hope something lovely catches your eye when you look up next.",
+    "declined": [
+      "Sunbeam nonsense withdrawn. The window stays open.",
+      "Dream responsibly, says the whale. He's taking notes.",
+      "The flowers were always yours. Have a lovely wander."
+    ]
+  },
+  {
+    "title": "A note from the rainy window.",
+    "opening": "Habibiii, imagine a little rain outside for a minute.",
+    "note": "You know those evenings when the window is doing all the talking and the best plan is a warm drink? I wanted this place to have that feeling. No big event, no reason. Just somewhere a little quieter to land.",
+    "postscript": "P.S. I've officially reserved the cosy corner for you.",
+    "question": "Can I send you a rain-day hug, or would you rather listen to the rain?",
+    "yes": "One cosy hug ♡",
+    "refusals": [
+      "Rain only, boy.",
+      "Nope. More chai.",
+      "Absolutely not, mister."
+    ],
+    "accepted": "A quiet little hug. You can stay right here as long as you like, or wander off whenever you feel like it.",
+    "declined": [
+      "Rain only. The whale will stop splashing.",
+      "More chai it is. Excellent plan.",
+      "Fair enough. The cosy corner is yours either way."
+    ]
+  },
+  {
+    "title": "I saved you the good cushion.",
+    "opening": "Hello, Habibiii. I have an extremely small confession.",
+    "note": "If we were sitting in a room with two cushions, I'd probably spend far too long deciding which one was softer, just so you could have it. Here I solved that problem by making every cushion yours.",
+    "postscript": "The whale sat on one for quality control. The cushion survived.",
+    "question": "Is there room for a tiny hug too, or have the cushions won?",
+    "yes": "Okay, sit here ♡",
+    "refusals": [
+      "Cushions win, boy.",
+      "You are ridiculous 😂",
+      "No hugs on this sofa."
+    ],
+    "accepted": "Then I'd sit beside you for a quiet minute and let the world be noisy somewhere else. That's all.",
+    "declined": [
+      "A convincing victory for the cushions.",
+      "Entirely fair. I did make a whole scene about cushions.",
+      "No hugs on the sofa. The sofa has been informed."
+    ]
+  },
+  {
+    "title": "Chai first. Always.",
+    "opening": "Habibiii, important question. Have you had something nice today?",
+    "note": "I wish I could put a properly hot cup of chai in front of you without making you get up. Since screens haven't figured that out yet, the little radio and the pretend kettle will have to do.",
+    "postscript": "P.S. Don't let the imaginary chai go cold. I'd be personally offended.",
+    "question": "One tiny hug with the chai, or should I stop being extra?",
+    "yes": "With chai. Obviously ♡",
+    "refusals": [
+      "Just the chai.",
+      "Stop being extra, boy 😂",
+      "Not today, mister."
+    ],
+    "accepted": "One little hug, nice and slow. And please take the first sip while it's still warm.",
+    "declined": [
+      "A sensible choice. The cup gets your full attention.",
+      "I will be precisely twenty percent less extra. No promises about the whale.",
+      "Of course. Drink first. Everything else can wait."
+    ]
+  },
+  {
+    "title": "Ten little hellos.",
+    "opening": "Habibiii. Ten visits? I should probably say something profound.",
+    "note": "But I'd rather say the small thing I keep meaning: I hope you're eating well, sleeping enough, finding new songs and stumbling into silly reasons to laugh. I know life gets busy. I hope it treats you gently in between.",
+    "postscript": "P.S. The whale counted the visits on his fins. We didn't correct him.",
+    "question": "Would you like one little hug for the road?",
+    "yes": "Okay, one for the road ♡",
+    "refusals": [
+      "Still no, boy.",
+      "Ten times? Dream on 😂",
+      "Nice try, mister."
+    ],
+    "accepted": "A small hug for wherever you're heading next. I hope you find something worth smiling about on the way.",
+    "declined": [
+      "Still no, and that's a perfectly good answer.",
+      "Ten tries and the whale still can't count properly. He'll live.",
+      "Nice try duly noted. The little home is yours, of course."
+    ]
+  },
+  {
+    "title": "One for the night owl.",
+    "opening": "Hey, Habibiii. Still awake?",
+    "note": "I don't know what kind of day you've had, but I hope the evening gives you a softer ending than the afternoon. If your mind is full, maybe let the music play and leave the rest of the world alone for a few minutes.",
+    "postscript": "The lamp is on low. The whale has finally stopped talking.",
+    "question": "A goodnight hug, just for a moment?",
+    "yes": "A sleepy one ♡",
+    "refusals": [
+      "Go to sleep, boy.",
+      "I'm fine, mister 😂",
+      "Just the music."
+    ],
+    "accepted": "Goodnight, Habibiii. One soft hug, and I hope your pillow is cool and your dreams are kind.",
+    "declined": [
+      "I should follow that excellent advice myself.",
+      "I'm glad. Enjoy your quiet night, Habibiii.",
+      "Just the music. I'll leave the volume low."
+    ]
+  },
+  {
+    "title": "If today was a lot...",
+    "opening": "Habibiii, this one is for the days when you don't feel like explaining.",
+    "note": "Some days are messy for no single reason. I wish I could make the annoying parts smaller, but I can at least leave a chair, a song, and a tiny bit of softness here for you. No need to make a story out of it.",
+    "postscript": "P.S. You don't even have to like the song. Skip it ruthlessly.",
+    "question": "Would a little hug feel nice, or do you want some space?",
+    "yes": "A little hug, please ♡",
+    "refusals": [
+      "Space, boy.",
+      "No, I want a snack.",
+      "Not now, mister."
+    ],
+    "accepted": "Here, just a gentle hug. Nothing to solve. I hope you get to put your feet up soon.",
+    "declined": [
+      "Space it is. I'll leave the door open and the room quiet.",
+      "A snack is a very respectable answer.",
+      "Not now is enough. The soft chair is still waiting."
+    ]
+  },
+  {
+    "title": "An ordinary little victory.",
+    "opening": "Hey, Habibiii. I hope you did something that made you smile.",
+    "note": "It doesn't have to be big. Maybe you found a good song, finished a long task, or remembered where you left something for once. I love those tiny wins. They deserve their own ridiculous applause.",
+    "postscript": "I've instructed the butterflies to clap very quietly. They're doing their best.",
+    "question": "Can I sneak in a congratulatory hug?",
+    "yes": "Okay, you may ♡",
+    "refusals": [
+      "Don't be dramatic 😂",
+      "No applause, boy.",
+      "Nope. Just smile."
+    ],
+    "accepted": "There. A little hug for the things you do and the things nobody even sees. I'm quietly cheering you on.",
+    "declined": [
+      "The applause has been downgraded to a nod.",
+      "No applause. The butterflies are disappointed in their own manners.",
+      "Just a smile, then. That sounds lovely."
+    ]
+  },
+  {
+    "title": "The flowers told me something.",
+    "opening": "Habibiii, I think the flowers have opinions.",
+    "note": "They wanted to know why I picked so many kinds, and I told them the obvious thing: I didn't want to choose your favourite for you. Picking is half the fun. Besides, the room looks more like yours when you decide.",
+    "postscript": "The sunflower thinks it should always be first. Completely biased.",
+    "question": "Another tiny hug, or shall I leave you to your flowers?",
+    "yes": "One, and then flowers ♡",
+    "refusals": [
+      "Flowers first, boy.",
+      "Don't ask the sunflower 😂",
+      "No, mister."
+    ],
+    "accepted": "A little hug, and then I'll get out of the way. You have flowers to arrange.",
+    "declined": [
+      "Flowers first. An excellent priority.",
+      "The sunflower has been politely removed from the vote.",
+      "All right. Your bouquet, your afternoon, your rules."
+    ]
+  },
+  {
+    "title": "For the restless afternoons.",
+    "opening": "Habibiii, have you ever wanted to go somewhere for no reason at all?",
+    "note": "Sometimes the nicest thing is taking a small detour, finding a street you haven't noticed, or looking out at a place you've never been. I made a few doors here for the same reason: wandering doesn't have to be a big plan.",
+    "postscript": "P.S. If you get lost in the garden, blame the butterflies.",
+    "question": "A little hug before you go exploring?",
+    "yes": "Hug, then adventure ♡",
+    "refusals": [
+      "Adventure only.",
+      "Nice try, boy 😂",
+      "Let me go wander."
+    ],
+    "accepted": "One small hug, and off you go. I hope you find a new favourite corner of the world someday.",
+    "declined": [
+      "Adventure only. Please bring back an imaginary postcard.",
+      "You saw right through me. Enjoy the detour.",
+      "Go wander. I'll keep the little light on in here."
+    ]
+  },
+  {
+    "title": "When the city turns golden.",
+    "opening": "Hey, Habibiii. The sky is doing that beautiful thing again.",
+    "note": "You know the light that makes ordinary buildings look like they've been given a secret? I hope you catch it sometime this week, even if it's only for a second between everything else you've got going on.",
+    "postscript": "I'd absolutely point it out to you, even if you were already looking.",
+    "question": "May I send you a golden-hour hug, or is the sunset enough?",
+    "yes": "Okay. One warm hug ♡",
+    "refusals": [
+      "Sunset is enough.",
+      "Stop being cheesy, boy 😂",
+      "Not today."
+    ],
+    "accepted": "One warm little hug, and a wish that the rest of your evening feels as gentle as that light.",
+    "declined": [
+      "The sunset wins. Very fair.",
+      "I admit it, that was cheesy. The whale is blushing.",
+      "Not today, Habibiii. I hope the evening is still lovely."
+    ]
+  },
+  {
+    "title": "A postcard with no deadline.",
+    "opening": "Habibiii, I almost wrote you a postcard today.",
+    "note": "It would have said something useless but important, like 'I saw a pretty sky and thought you would have liked it.' Maybe that's the whole point of postcards. They're just little ways of sharing an ordinary moment.",
+    "postscript": "P.S. No reply address required. The whale would only lose it.",
+    "question": "Could a tiny hug fit beside the postcard?",
+    "yes": "It might fit ♡",
+    "refusals": [
+      "Postcard only.",
+      "Go away, boy 😂",
+      "No, keep the stamp."
+    ],
+    "accepted": "It fits. One gentle hug, folded into the corner of an otherwise ordinary day.",
+    "declined": [
+      "Postcard only, then. That's lovely too.",
+      "Going away now. The whale remains dramatically confused.",
+      "We'll save the stamp. Enjoy the postcard."
+    ]
+  },
+  {
+    "title": "A note for the tired parts.",
+    "opening": "Habibiii, if you're tired, you don't have to entertain anyone in here.",
+    "note": "You can press nothing, listen to one song, stare at the flowers or leave after ten seconds. I made a little place, not another thing for you to finish. I hope it's one less place where you have to be anything but yourself.",
+    "postscript": "Even the whale has been asked to use his indoor voice.",
+    "question": "Would a quiet hug help, or shall I leave the room peaceful?",
+    "yes": "Just a quiet hug ♡",
+    "refusals": [
+      "Peaceful, please.",
+      "Boy, shhh 😂",
+      "No, let me rest."
+    ],
+    "accepted": "A quiet hug, then. No more words. I hope you get the rest you need.",
+    "declined": [
+      "Of course. The room can be completely quiet.",
+      "Shhh. You're right. Even the butterflies stopped gossiping.",
+      "Rest well, Habibiii. Nothing else required."
+    ]
+  },
+  {
+    "title": "A tiny reason to be silly.",
+    "opening": "Hey, Habibiii. I had a very serious thought.",
+    "note": "Life is much better with a little nonsense in it. Not the stressful kind—just the kind where a whale is delivering an envelope and nobody stops him to ask whether that's a normal thing to do.",
+    "postscript": "P.S. The whale has a tiny hat now. I refuse to explain.",
+    "question": "Can a small hug join today's nonsense?",
+    "yes": "Fine, silly boy ♡",
+    "refusals": [
+      "Absolutely not 😂",
+      "I hate this nonsense.",
+      "Get a hobby, boy."
+    ],
+    "accepted": "One wonderfully silly hug. If it makes you smile even a little, I count that as a good moment.",
+    "declined": [
+      "Absolutely not, then. The whale has taken off his tiny hat.",
+      "Nonsense cancelled. The flowers have respectfully disagreed.",
+      "The whale says delivering letters is a perfectly good hobby."
+    ]
+  },
+  {
+    "title": "A little kindness for today.",
+    "opening": "Habibiii, here's something I'd tell you if we were having chai.",
+    "note": "Please be a little kind to yourself today. I know it's easy to remember what you didn't finish and forget everything you quietly managed. None of that needs grading. I hope there's something good waiting when you put your phone down.",
+    "postscript": "And yes, I'm very aware I sound like a concerned boy. I'll accept the teasing.",
+    "question": "Can I send a small hug with that thought?",
+    "yes": "Okay, concerned boy ♡",
+    "refusals": [
+      "Enough advice, boy 😂",
+      "I'm good, mister.",
+      "No, just chai."
+    ],
+    "accepted": "A hug, and no lecture. I hope the next hour is easier on you.",
+    "declined": [
+      "Lecture cancelled immediately. Please enjoy your day.",
+      "I'm glad. The concern can sit quietly in the corner.",
+      "Just chai it is. The imaginary kettle is on."
+    ]
+  },
+  {
+    "title": "Just because, Habibiii.",
+    "opening": "Hey, Habibiii. Nothing special happened.",
+    "note": "I just thought of how nice it would be for you to open a little door and find something waiting—not a question, not a grand speech, just a small, ordinary bit of happiness. Sometimes 'just because' is the nicest reason.",
+    "postscript": "P.S. I hope you find at least one reason to laugh today. Even if it's at me.",
+    "question": "Would you like one tiny hug, Habibiii, just because?",
+    "yes": "Just because ♡",
+    "refusals": [
+      "Nope, boy.",
+      "In your dreams 😂",
+      "The smile is enough."
+    ],
+    "accepted": "Come here. One little hug, just because. Now go find something that makes you happy.",
+    "declined": [
+      "Nope is perfectly fine. The little surprise is still yours.",
+      "Dreams are free, says the whale. He is retiring for the day.",
+      "Then that's enough for me to hear. Enjoy your little place."
+    ]
+  }
+];
+export const firstDelivery = {
+  "title": "A little place with your name on it.",
+  "opening": "Hey, Habibiii. I sat with this little idea for a while, trying to find a way to make an ordinary day feel just a bit softer.",
+  "second": "If I could, I'd put on the kettle, save you the comfiest spot, and leave a few flowers where you'd see them first. Since I can't quite pass a cup of chai through a screen, I made you this little place instead.",
+  "third": "Seven flowers for you to choose, music for the quiet minutes, tiny doors when you're in the mood to explore. Your little home, for whichever kind of day this turns out to be. No occasion and nothing you need to do in return.",
+  "question": "I tucked a small hug into the envelope too. Want it, Habibiii? (Yes, I can already hear 'nice try, boy.')",
+  "yes": "Hmm… okay, boy. One ♡",
+  "refusals": [
+    "Nice try, boy 🙄",
+    "In your dreams, mister 😂",
+    "What is this nonsense? 😂"
+  ],
+  "accepted": "Come here, Habibiii. Just one small, warm hug, and a wish that your day has something lovely waiting in it.",
+  "declined": [
+    "All right, Habibiii. No hug. The flowers are still waiting for you.",
+    "I'll save the hug in the envelope and let the whale carry on with his day.",
+    "Fair enough. The little room is yours, hug or no hug."
+  ],
+  "contents": [
+    "A place to wander on ordinary days",
+    "Seven flowers that you get to choose",
+    "One tiny hug, only if you feel like it"
+  ]
+};
+export function hugMoment(n){
+ const count=Math.max(1,Math.trunc(Number(n)||1));
+ if(count===1)return {...firstDelivery,first:true,visit:1};
+ const i=(count-2)%moments.length;
+ const round=Math.floor((count-2)/moments.length)+1;
+ const m=moments[i];
+ return {...m,first:false,visit:count,
+  // After 20 revisits the stories rotate, but the epilogue stays different.
+  note:round>1?m.note+' P.S. I found another small reason to leave a note, and that seemed reason enough.':m.note
+ };
+}
+export const deliveryReceipts = [
+  "I folded that hug carefully. The whale merely carried the envelope.",
+  "Small note, big distance, one warm thought. That's the entire mystery.",
+  "The butterflies kept trying to help. I told them to mind the flowers.",
+  "If I could attach a cup of chai to this note, you know I would.",
+  "No dramatic finale. Just a little warmth, sent your way.",
+  "P.S. If you're smiling at the whale, he'll probably ask for applause."
+];
